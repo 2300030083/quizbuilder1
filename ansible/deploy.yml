@@ -1,0 +1,18 @@
+
+- name: Deploy Quiz Builder on Kubernetes
+  hosts: k8s-master
+  become: yes
+  tasks:
+    - name: Copy Kubernetes files
+      copy:
+        src: ../k8s/
+        dest: /home/ubuntu/k8s/
+
+    - name: Apply backend deployment
+      command: kubectl apply -f /home/ubuntu/k8s/backend-deployment.yaml
+
+    - name: Apply frontend deployment
+      command: kubectl apply -f /home/ubuntu/k8s/frontend-deployment.yaml
+
+    - name: Apply frontend service
+      command: kubectl apply -f /home/ubuntu/k8s/frontend-service.yaml
